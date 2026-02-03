@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ayesha 💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Segoe UI', cursive;
+    }
+
+    body{
+      background:linear-gradient(135deg,#ffd6e8,#e6d9ff);
+      min-height:100vh;
+      overflow:hidden;
+    }
+
+    .page{
+      display:none;
+      min-height:100vh;
+      padding:40px 20px;
+      text-align:center;
+      color:#5a2a5a;
+    }
+    .page.active{display:block;}
+
+    h1{font-size:3rem;margin-bottom:20px;}
+    h2{font-size:2.2rem;margin-bottom:20px;}
+
+    p{
+      font-size:1.2rem;
+      max-width:700px;
+      margin:0 auto 30px;
+      line-height:1.7;
+    }
+
+    .btns{margin-top:30px;}
+
+    button{
+      background:#ff8ccf;
+      border:none;
+      padding:12px 22px;
+      margin:5px;
+      border-radius:25px;
+      font-size:1rem;
+      cursor:pointer;
+      color:white;
+      transition:.3s;
+    }
+    button:hover{background:#d96bb3;}
+
+    /* Music button */
+    .music-btn{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#ff8ccf;
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:30px;
+      font-size:14px;
+      cursor:pointer;
+      box-shadow:0 8px 20px rgba(0,0,0,.2);
+      z-index:999;
+    }
+
+    /* Balloons */
+    .balloon{
+      position:absolute;
+      width:60px;
+      height:80px;
+      border-radius:50%;
+      animation:float 8s infinite ease-in;
+      opacity:.7;
+    }
+    .b1{left:10%;background:#ff9ad5;}
+    .b2{left:30%;background:#c7a6ff;animation-delay:2s;}
+    .b3{left:60%;background:#ffb3de;animation-delay:4s;}
+    .b4{left:80%;background:#d6c1ff;animation-delay:1s;}
+
+    @keyframes float{
+      0%{bottom:-100px;}
+      100%{bottom:110%;}
+    }
+
+    /* Hearts */
+    .heart{
+      position:absolute;
+      width:20px;
+      height:20px;
+      background:#ff6fb7;
+      transform:rotate(45deg);
+      animation:heartFloat 7s infinite ease-in;
+      opacity:.6;
+    }
+    .heart:before,.heart:after{
+      content:'';
+      position:absolute;
+      width:20px;
+      height:20px;
+      background:#ff6fb7;
+      border-radius:50%;
+    }
+    .heart:before{top:-10px;}
+    .heart:after{left:-10px;}
+
+    @keyframes heartFloat{
+      0%{bottom:-20px;}
+      100%{bottom:110%;}
+    }
+
+    /* Sprinkles */
+    .sprinkle{
+      position:absolute;
+      width:6px;
+      height:12px;
+      top:-20px;
+      animation:fall 6s infinite linear;
+      opacity:.6;
+    }
+    @keyframes fall{
+      100%{transform:translateY(110vh) rotate(360deg);}
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:15px;
+      margin-top:30px;
+    }
+    .gallery img{
+      width:70%;
+      height:240px;
+      object-fit:cover;
+      border-radius:22px;
+      box-shadow:0 10px 25px rgba(0,0,0,.15);
+      transition:.4s;
+    }
+    .gallery img:hover{transform:scale(1.05);}
+
+    footer{margin-top:20px;font-size:.9rem;opacity:.8;}
+  </style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<!-- Balloons -->
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+
+<script>
+/* Sprinkles */
+for(let i=0;i<40;i++){
+  let s=document.createElement('div');
+  s.className='sprinkle';
+  s.style.left=Math.random()*100+'%';
+  s.style.background=Math.random()>0.5?'#ff8ccf':'#c7a6ff';
+  document.body.appendChild(s);
+}
+
+/* Hearts */
+for(let i=0;i<20;i++){
+  let h=document.createElement('div');
+  h.className='heart';
+  h.style.left=Math.random()*100+'%';
+  document.body.appendChild(h);
+}
+
+/* Pages */
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+/* Music */
+let isPlaying=false;
+function toggleMusic(){
+  const music=document.getElementById('bgMusic');
+  const btn=document.querySelector('.music-btn');
+  if(!isPlaying){
+    music.play();
+    btn.innerText='⏸ Pause Music';
+  }else{
+    music.pause();
+    btn.innerText='🎵 Play Music';
+  }
+  isPlaying=!isPlaying;
+}
+</script>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <h2>Ayesha 💕</h2>
+  <p>My one and only pretty girl 🌸✨<br>
+     A day wrapped in soft colors, warm wishes & magic 🎀</p>
+  <div class="btns"><button onclick="next(2)">Next ➜</button></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+  <h2>💖 A Cute Birthday Wish 💖</h2>
+    <p>
+      Dear Ayesha 🌷<br/>
+
+Today is your day 
+the kind that feels light, warm, and a little extra pretty.
+You have this sweet way of turning ordinary moments
+into memories that stay.🌸💗
+
+May this year bring you soft smiles,
+happy little surprises,
+and days that feel gentle on your heart.
+May you laugh a lot,
+love deeply,
+and always feel how special you truly are.
+
+You make the world cuter just by being in it..💕✨
+    </p>
+  <div class="btns">
+    <button onclick="next(1)">⟵ Previous</button>
+    <button onclick="next(3)">Next ➜</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+  <h2>📸 Cute Memories 📸</h2>
+     <p>Some little moments that mean a lot 💗</p>
+  <div class="gallery">
+    <img src="ayesha1.jpeg">
+    <img src="ayesha2.jpeg">
+    <img src="ayesha3.jpeg">
+    <img src="ayesha4.jpeg">
+  </div>
+  <div class="btns">
+    <button onclick="next(2)">⟵ Previous</button>
+    <button onclick="next(4)">Next ➜</button>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+  <h2>💌 A Little Note From Me 💌</h2>
+  <p>
+     Ayesha 🌸<br/>
+    AP MERI JAAN HAIN MERA SAB KUCH HAIN MERI BEHAN HAIN OR EK BHT PIYARI SI LRKI HAIN MEIN CHAHTI HUN AP HMESHA KHUSH RAHEN HMESHA HASTI MUSKURATI RAHEN APKI ZINDAGI MN KBHI KOI GHUM NAA AYEE AMEEN AND THANKU SO MUCH MUJHE HMESHA SUPPORT KRNE K LIYE MUJHE ACHI BURI BAAT SMJHANE K LIYEE..😭🎀 MN CHAHTI HUN HUM HMESHA AISSEY HI SATH RAHEN YOU ARE THE BEST BBG..✨💗 IDK YE WISH CRINGE HAI YA NHI BUT YE BHT MEHNAT SE MENE APNI SBSE ACHI EKLOUTI OR PIYARI BEHAN K LIYE BNAI HAI ANYWAYS.. ALLAH TUMHEH KHUSH RKHEN HMESHA MERE SATH RKHEN OR TUMHARI ANNEY WALI ZINDAGI BHI BHT KHUBSORAT HO AMEEN AGAIN HAPPY BIRTHDAY MY CUTE BABY <i class="fab fa-hat-winter"></i> <i class="fab fa-hand-heart"></i> ✨💖 🎂💕
+  </p>
+  <footer>With lots of love 💕</footer>
+  <div class="btns"><button onclick="next(3)">⟵ Previous</button></div>
+</section>
+
+</body>
+</html>
